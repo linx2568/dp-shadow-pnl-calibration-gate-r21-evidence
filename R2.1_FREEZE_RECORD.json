@@ -1,0 +1,56 @@
+{
+  "master_approval_status": "APPROVED",
+  "draft_commit_repo": "https://github.com/linx2568/dp-shadow-pnl-calibration-gate-r21-evidence",
+  "effective_oos_start_timestamp_ms": 1797420796031,
+  "created_at_utc": "2026-12-16T11:34:11Z",
+  "record_type": "R2.1_FREEZE_RECORD",
+  "gate": "DP-SHADOW-PNL-CALIBRATION-GATE-R2.1",
+  "pre_registration_file": "R2.1_PRE_REGISTRATION.json",
+  "effective_oos_start_utc": "2026-12-16T11:33:16Z",
+  "master_approval_timestamp_utc": "2026-12-16T11:01:15Z",
+  "frozen_at_timestamp_ms": 1797420796031,
+  "locked_binary_identity": {
+    "strategy_version": "twap-fair-d37198606cb5",
+    "config_hash": "1417bdb18b60",
+    "binary_sha256": "91ac0ee31a84e82354ab1a10293742977c8f8ffe33a0f7ad87f6114465782dcc",
+    "manifest_sha256": "857ae3065125ccc041a86c01f103e2ef77434dd040a360cf0aa949661c48cac1",
+    "run_id": "20261214-225644-48cd59c652e4"
+  },
+  "frozen_commit_url": "https://github.com/linx2568/dp-shadow-pnl-calibration-gate-r21-evidence/commit/6ac1f1b960e21f369cce4e6c19720f8829c42b98",
+  "master_approval_timestamp_ms": 1797418875000,
+  "exclusions": {
+    "loss_samples": "NEVER_EXCLUDED",
+    "pending_warmup_identity_errors_unlinked": "NEVER_COUNTED_AS_VALID",
+    "early_stop_or_rule_change": "FORBIDDEN"
+  },
+  "frozen_at_utc": "2026-12-16T11:33:16Z",
+  "effective_oos_start_rule": "max(master_approval_timestamp_ms, frozen_at_timestamp_ms)",
+  "risk_budget": {
+    "five_order_live_trial_design_only": {
+      "max_principal_loss_budget_u": 5.0,
+      "single_trade_notional_u": 1.0,
+      "cumulative_notional_max_u": 5.0,
+      "max_order_submissions": 5,
+      "five_u_is_account_nav": false,
+      "fees_accounted_separately": true
+    },
+    "shadow_historical_risk_budget": {
+      "strategy_risk_capital_status": "NOT_APPLICABLE_ABSOLUTE_CAPS_DECLARED",
+      "strategy_risk_capital_u": null,
+      "worst_block_6_loss_status": "MASTER_DECLARED",
+      "max_drawdown_absolute_u_budget": 2.0,
+      "max_drawdown_status": "MASTER_DECLARED",
+      "worst_block_6_loss_budget_u": 2.0
+    }
+  },
+  "pre_registration_sha256": "9919fdd91134634cfba4487156c730cad087ea01e0cc2c5dd0edf9406fe97d23",
+  "draft_commit": "190e96b5051b130ee48613edb1b8c381f8e82486",
+  "confirmatory_oos_accumulation": {
+    "opportunity_rule": "one opportunity_id per market window shared by 250ms and 1000ms; never count two tracks as two opportunities",
+    "target_new_common_independent_opportunities": 100,
+    "identity_change_rule": "pause OOS counting; do not mix identities; report master and re-register",
+    "eligible_rule": "window_start_ms > effective_oos_start_timestamp_ms",
+    "approval_to_freeze_interval": "EXCLUDED"
+  },
+  "frozen_commit": "6ac1f1b960e21f369cce4e6c19720f8829c42b98"
+}
