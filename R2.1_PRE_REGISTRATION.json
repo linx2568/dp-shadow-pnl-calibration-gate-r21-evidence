@@ -1,0 +1,297 @@
+{
+  "gate": "DP-SHADOW-PNL-CALIBRATION-GATE-R2.1",
+  "version": "R2.1",
+  "status": "DRAFT_PENDING_MASTER_APPROVAL",
+  "created_at_utc": "2026-12-16T10:17:55Z",
+  "supersedes": {
+    "r1_rules_for_future_only": "DP-SHADOW-PNL-CALIBRATION-GATE-01 (R1)",
+    "r2_rules_for_future_only": "DP-SHADOW-PNL-CALIBRATION-GATE-R2",
+    "r1_r2_preservation": "All R1 and R2 artifacts, samples, scores and NO-GO verdicts are permanently preserved and must not be overwritten or post-hoc modified.",
+    "r1_local_dir": "artifacts/audits/dp-shadow-pnl-calibration-gate-01/",
+    "r2_local_dir": "artifacts/audits/dp-shadow-pnl-calibration-gate-r2/",
+    "r1_public_redacted_repo_commit": "ace9da0edff2d80cb230bd17f00216d34ec64116"
+  },
+  "round_scope": {
+    "nature": "METHOD_LANDING_AND_PREREGISTRATION_DRAFT_ONLY",
+    "confirmatory_oos_started": false,
+    "new_production_data_collection": false,
+    "production_shadow_modified": false,
+    "strategy_or_fee_logic_modified": false,
+    "live_enabled": false,
+    "kill_switch_touched": false,
+    "trading_credentials_loaded": false,
+    "real_orders_or_cancels": false
+  },
+  "historical_development_data": {
+    "snapshot_run_id": "20261214-225644-48cd59c652e4",
+    "binary_sha256": "91ac0ee31a84e82354ab1a10293742977c8f8ffe33a0f7ad87f6114465782dcc",
+    "strategy_version": "twap-fair-d37198606cb5",
+    "config_hash": "1417bdb18b60",
+    "manifest_sha256": "857ae3065125ccc041a86c01f103e2ef77434dd040a360cf0aa949661c48cac1",
+    "shadow_trades_sha256": "7d4e34bbe4a41f7b856b91ba93b79b9e2846424e6f1dbc15720096970e24663c",
+    "shadow_fill_observations_sha256": "9c7a073e46e3d87bb4e7107d205eceb73179da73c7d023600a84f4a9d3e21cf9",
+    "common_independent_opportunities": 111,
+    "track_records": 222,
+    "filled_track_records": 213,
+    "filled_by_track": {"250ms": 110, "1000ms": 103},
+    "status_by_track": {"250ms": {"filled": 110, "no_match": 1}, "1000ms": {"filled": 103, "no_match": 7, "stale": 1}},
+    "partial_fill_tracks": 0,
+    "pending_records": 0,
+    "first_window_start_utc": "2026-12-15T00:05:00Z",
+    "last_window_start_utc": "2026-12-16T08:40:00Z",
+    "first_window_start_ms": 1797293100000,
+    "last_window_start_ms": 1797410400000,
+    "role": "DEVELOPMENT_AND_DIAGNOSTIC_ONLY_NOT_CONFIRMATORY_OOS"
+  },
+  "confirmatory_oos": {
+    "required_new_common_independent_opportunities_per_track": 100,
+    "opportunity_identity": "one opportunity_id per settled market window shared by 250ms and 1000ms tracks; never count the two tracks as 200 opportunities",
+    "eligible_window_rule": "window_start_ms > master_approval_timestamp_ms AND slug not in frozen 111 historical opportunities AND from one locked deployment identity; ALL opportunities with window_start_ms <= master_approval_timestamp_ms are excluded, including production data accumulated before master approval",
+    "approval_timestamp_ms": null,
+    "approval_timestamp_status": "PENDING_MASTER_APPROVAL",
+    "approval_timestamp_rule": "Master supplies exact UTC epoch milliseconds; this field becomes the immutable confirmatory OOS start boundary and is written into the frozen pre-registration before accumulation begins.",
+    "valid_common_result_rule": "settled market with a recorded decision for both tracks (filled / no_match / partial / stale); PENDING, Warmup, identity errors and unlinked records are excluded and never counted; both tracks must reach 100 valid common OOS results before final confirmatory scoring",
+    "prediction_rule": "for every OOS opportunity, prediction uses only data matured strictly before that opportunity occurs; expanding pool = 111 historical development opportunities plus prior settled/matured confirmatory OOS opportunities; never use the current opportunity's future observations for its own prediction",
+    "stop_and_score_rule": "accumulate to exactly 100 valid new common opportunities without early peeking or optional stopping; score once after the 100th opportunity settles and its core observation window matures",
+    "version_lock": "one locked (binary_sha256, strategy_version, config_hash) across the confirmatory period; any deployment/strategy/config change invalidates the confirmatory window and restarts accumulation from zero under a new pre-registration",
+    "no_changes_during_oos": "no model, parameter, cost formula, scoring rule, observation definition or threshold may change during confirmatory accumulation",
+    "data_collection_this_round": "NOT_STARTED; this round performs offline design and historical-diagnostic recomputation only"
+  },
+  "model": {
+    "algorithm_version": "r2.1-hier-shrink-v1",
+    "model_core_inherited_from": "R2 r2-hier-shrink-v1 (unchanged parameters; R2.1 metric/risk revision only)",
+    "track_independence": "two tracks are modeled and scored independently; no cross-track pool or score averaging",
+    "reserve_quantile": 0.90,
+    "reserve_quantile_note": "fixed at 0.90; must not be adjusted after observing confirmatory results",
+    "core_offsets_ms": [250, 1000, 3000],
+    "extended_offsets_ms": [10000],
+    "loss_definition": "L_i = max(0, mid_T0 - min_t mid_t) over core two-sided usable points, using actual_sample_ms for LATE points; no future point of the same opportunity is used to predict itself",
+    "bucket_dimensions": {
+      "price_bucket": ["P1_lt_0.60", "P2_0.60_0.75", "P3_0.75_0.90", "P4_ge_0.90"],
+      "spread_bucket": ["S1_le_0.01", "S2_0.01_0.03", "S3_gt_0.03"],
+      "age_bucket": ["A1_le_50", "A2_51_250", "A3_gt_250"],
+      "market_state": "MS_HIGH if p_fair >= 0.95 else MS_MOD"
+    },
+    "hierarchy": [
+      "L0: price x spread x age x market_state",
+      "L1: price x market_state",
+      "L2: price",
+      "L3: track-global pooled reserve"
+    ],
+    "n_min_bucket": 10,
+    "shrinkage_k": 20,
+    "shrinkage_formula": "w = n_bucket / (n_bucket + 20); R_model = w * q90(bucket) + (1 - w) * q90(track_global_pool); if no fine bucket has n_bucket >= 10, R_model = q90(track_global_pool) and the row is counted as a global fallback",
+    "min_global_n": 20,
+    "cold_start_prior_reserve_per_share_u": 0.10,
+    "reserve_bootstrap": {
+      "method": "circular moving-block bootstrap over chronological training pool",
+      "block_len": 6,
+      "resamples": 2000,
+      "seed": 20261216,
+      "interval": "95% percentile"
+    },
+    "reserve_uncertainty_propagation": {
+      "primary_method": "conservative_upper_reserve_sensitivity",
+      "rule": "recompute each filled opportunity's observation_adjusted_stress_pnl using its row-level reserve_ci_high (95% bootstrap upper bound) instead of reserve point estimate; lost trades remain -notional; no_match remains 0",
+      "gate_rule": "stress EV gate requires min(base block-6 bootstrap 95% CI lower bound, upper-reserve sensitivity block-6 bootstrap 95% CI lower bound) > 0",
+      "optional_supplement": "nested bootstrap may be reported as supplementary validation but must not replace the pre-registered primary rule"
+    },
+    "metric_bootstrap": {
+      "method": "circular moving-block bootstrap over time-ordered independent opportunity sequence",
+      "primary_block_len": 6,
+      "sensitivity_block_lens": [3, 6, 12],
+      "resamples": 10000,
+      "seed": 20261216,
+      "interval": "95% percentile",
+      "block_definition": "consecutive independent signal opportunity indices in chronological order; never assume every BTC 5m window has a signal; no calendar-date blocks"
+    },
+    "hac_sharpe": {
+      "method": "Newey-West (Bartlett kernel) long-run variance on demeaned per-opportunity stress_pnl; HAC_Sharpe = mean / sqrt(LRV); not annualized",
+      "primary_lag": 5,
+      "sensitivity_lags": [2, 11],
+      "denominator": "n",
+      "confidence_interval": "95% circular moving-block bootstrap (block_len=6, 10000 resamples, seed=20261216) recomputing HAC_Sharpe_5",
+      "role": "descriptive risk-adjusted performance metric; NO hard threshold of 1.0",
+      "hard_gate": null
+    },
+    "worst_block_loss": {
+      "method": "non-overlapping complete blocks of B consecutive opportunities; block PnL = sum(stress_pnl); worst_block_loss_B = max(0, -min(block_sum)); trailing incomplete block excluded from loss and reported",
+      "block_lens": [3, 6, 12],
+      "primary_report_len": 6,
+      "bootstrap_ci": "circular moving-block bootstrap block_len=B, 10000 resamples, seed=20261216, recompute complete B-block worst loss, percentile 95%",
+      "naming_rule": "B=6 must NOT be called CVaR95; report as worst 6-opportunity block loss",
+      "hard_gate": null
+    },
+    "block_concentration": {
+      "block_len": 6,
+      "block_method": "non-overlapping consecutive blocks including final partial remainder as its own block; block profit contribution = sum of positive stress_pnl in block; share = contribution / total positive stress_pnl",
+      "metrics": ["block_profit_contributions", "HHI_blocks", "effective_blocks_1_over_HHI", "top_block_share"],
+      "hard_gate": null,
+      "policy": "block concentration <=60% hard gate is CANCELLED; report HHI/effective blocks/contributions only"
+    },
+    "state_concentration": {
+      "method": "top market_state positive stress_pnl share / total positive stress_pnl; MS_HIGH if p_fair >= 0.95 else MS_MOD",
+      "review_limit": 0.60,
+      "role": "pre-registered risk review item"
+    },
+    "fill_and_cost_rules": {
+      "stake_u": 1.0,
+      "entry_walk": "only recorded T0 ask ladder levels; no assumed depth; insufficient visible depth => partial fill; invalid book/no crossing => NoMatch with PnL 0 and opportunity retained",
+      "fee_formula": "fee_usdc = gross_shares * rate * p * (1 - p); fee_shares = gross_shares * rate * (1 - p); net_shares = q6(gross_shares - fee_shares); win q6(net_shares - notional), loss -notional; q6 = 6dp ROUND_HALF_EVEN; rate from ledger fee_rate",
+      "t0_reconciled_pnl": "recompute entry VWAP and PnL from recorded T0 ask ladder using the current Rust Decimal formula; never modify raw ledger",
+      "stress_depth_haircut": 0.90,
+      "observation_adjusted_stress_pnl": "if won: q6(stress_net_shares * max(0, 1 - R_model) - stress_notional); if lost: q6(-stress_notional); non-fill: 0; stress valuation only, never label as realized fee or settlement PnL",
+      "executable_exit_mtm": "worst core timestamped-usable L1 bid-side normalized value = bid * min(bid_size, net_shares) / net_shares; partial L1 coverage is flagged and deeper depth is never assumed; clearly labeled stress valuation, not realized PnL or fee"
+    },
+    "unverified_execution_factors": [
+      "queue position",
+      "order latency / submission-to-ack timing",
+      "cancel/reject behavior",
+      "true live fill probability",
+      "E3 independent venue corroboration (absent in E2 data)"
+    ]
+  },
+  "observation_validity": {
+    "core_offsets_ms": [250, 1000, 3000],
+    "extended_offsets_ms": [10000],
+    "extended_policy": "kept and reported separately; never equal weight with core; never deleted or hidden",
+    "punctual_rule": "actual_sample_ms exists and abs(actual_sample_ms - target_ms) <= 50 ms; independent of book state",
+    "late_rule": "actual_sample_ms - target_ms > 50 ms; real actual_sample_ms used for actual-time markout; never relabeled as punctual",
+    "usable_rule": "not NOT_APPLICABLE, valid actual_sample_ms, book_quality == Full, generation continuity true, primary state in {VALID_TWO_SIDED, ONE_SIDED_BOOK}; LATE with actual_sample_ms allowed in Timestamped Usable and price changes use actual_sample_ms",
+    "two_sided_usable_rule": "Timestamped usable AND primary state == VALID_TWO_SIDED with bid/bid_size/ask/ask_size present",
+    "state_precedence": [
+      "NOT_APPLICABLE (only when market time proves target_ms >= window_end_ms)",
+      "STALE",
+      "GENERATION_MISMATCH",
+      "ONE_SIDED_BOOK (ASK_EMPTY or BID_EMPTY)",
+      "UNKNOWN_MISSING",
+      "VALID_TWO_SIDED"
+    ],
+    "one_sided_confirmation": "CAPTURED records missing ask/bid must be checked against upstream raw observation records; confirmed one-sided book => ONE_SIDED_BOOK/ASK_EMPTY or BID_EMPTY; unconfirmable => UNKNOWN_MISSING; never rewrite raw records",
+    "admission_denominator": "planned core points excluding NOT_APPLICABLE points; filled track records only",
+    "core_effective_observation_rate_definition": "core Two-Sided Book Usable Rate (hard gate); Timestamped Usable Rate, Target Punctual Rate, One-Sided Book Rate, STALE Rate, Generation Mismatch Rate and Unknown Missing Rate reported separately",
+    "required_reported_metrics": [
+      "Target Punctual Rate",
+      "Timestamped Usable Rate",
+      "Two-Sided Book Usable Rate",
+      "One-Sided Book Rate",
+      "STALE Rate",
+      "Generation Mismatch Rate",
+      "Unknown Missing Rate"
+    ]
+  },
+  "probability_calibration": {
+    "brier_skill_score": {
+      "formula": "BSS = 1 - mean((p_t - y_t)^2) / mean((q_ref - y_t)^2), y_t = 1{side == winner}",
+      "q_ref_rule": "confirmatory OOS uses the fixed empirical y_outcome base rate of the frozen 111 historical development opportunities; never use OOS outcomes for q_ref; diagnostic dev uses training-period base rate only",
+      "hard_gate": "BSS > 0",
+      "role": "primary probability forecast quality metric"
+    },
+    "ece_adaptive_equal_frequency": {
+      "bins": "K=10 when n>=50; diagnostic n<50 uses K=min(10, max(2, floor(n/5)))",
+      "binning_rule": "sort by (p_fair, original chronological index); split into K contiguous equal-frequency bins with sizes floor(n/K)+1 for first n mod K bins; no empty bins; deterministic tie handling",
+      "ece_formula": "ECE = sum_b (n_b/n) * abs(mean_p_b - mean_y_b)",
+      "confidence_interval": "95% circular moving-block bootstrap (block_len=6, 10000 resamples, seed=20261216) recomputing adaptive equal-frequency ECE",
+      "hard_gate": null,
+      "policy": "fixed ECE <=0.05 single-point veto is CANCELLED; report point and bootstrap CI"
+    }
+  },
+  "thresholds_for_confirmatory_go": {
+    "common_oos_opportunities_per_track_min": 100,
+    "composite_score_min": 85,
+    "stress_ev_block6_bootstrap_ci_low_gt": 0,
+    "stress_ev_upper_reserve_sensitivity_ci_low_gt": 0,
+    "stress_ev_combined_ci_low_rule": "min(base block-6 CI low, upper-reserve sensitivity block-6 CI low) > 0",
+    "stress_profit_factor_min": 1.20,
+    "core_two_sided_book_usable_rate_min": 0.90,
+    "core_stale_plus_generation_mismatch_max": 0.05,
+    "unknown_missing_max": 0,
+    "brier_skill_score_gt": 0,
+    "hac_sharpe_hard_gate": null,
+    "ece_fixed_0_05_hard_gate": null,
+    "block_concentration_0_60_hard_gate": null,
+    "state_profit_concentration_review_limit": 0.60,
+    "shadow_mdd_absolute_budget_gate": "PENDING_MASTER_DECLARATION",
+    "shadow_worst_6_block_loss_budget_gate": "PENDING_MASTER_DECLARATION",
+    "identity_t0_cost_risk_probability_evidence": "MUST_MATCH_PREREGISTRATION"
+  },
+  "risk_budget": {
+    "five_order_live_trial_design_only": {
+      "single_trade_notional_u": 1.0,
+      "max_order_submissions": 5,
+      "cumulative_notional_max_u": 5.0,
+      "max_principal_loss_budget_u": 5.0,
+      "fees_accounted_separately": true,
+      "five_u_is_account_nav": false,
+      "different_market_windows": 5,
+      "max_submissions_per_window": 1,
+      "max_active_orders": 1,
+      "auto_retry": false,
+      "add_position": false,
+      "rejected_or_unfilled_counts_as_attempt": true,
+      "stop_after_fifth_submission": true,
+      "requires_separate_master_authorization": true,
+      "live_enabled_this_round": false
+    },
+    "shadow_historical_risk_budget": {
+      "strategy_risk_capital_u": null,
+      "strategy_risk_capital_status": "UNDECLARED_BY_MASTER",
+      "max_drawdown_absolute_u_budget": null,
+      "max_drawdown_status": "PENDING_MASTER_DECLARATION",
+      "worst_block_6_loss_budget_u": null,
+      "worst_block_6_loss_status": "PENDING_MASTER_DECLARATION",
+      "reporting_rule": "all shadow risk metrics reported in absolute U; never divide by 5U or any fictional account equity; no percentage drawdown denominator"
+    }
+  },
+  "score_anchors_100": {
+    "D1_data_completeness_15": {
+      "1.1_confirmatory_oos_common_opportunities_ge_100": 3,
+      "1.2_identity_lock": 3,
+      "1.3_all_settled_both_tracks": 2,
+      "1.4_pending_zero_warmup_accounted": 1,
+      "1.5_core_fields_complete_unknown_missing_zero": 3,
+      "1.6_trade_id_present": 1,
+      "1.7_E3_coverage_ge_90pct": 2
+    },
+    "D2_execution_credibility_25": {
+      "2.1_T0_identity_quality_bilateral": 10,
+      "2.2_T0_depth_vwap_matches_entry": 5,
+      "2.3_ledger_decimal_formula_exact": 4,
+      "2.4_signal_to_t0_overshoot_le_50ms": 3,
+      "2.5_nonfill_explicit_zero": 2,
+      "2.6_E3_external_corroboration": 1
+    },
+    "D3_post_fill_quality_15": {
+      "3.1_core_timestamped_usable_rate": "5 x clamp((rate-0.70)/(0.90-0.70),0,1)",
+      "3.2_core_two_sided_usable_rate": "4 x clamp((rate-0.70)/(0.90-0.70),0,1)",
+      "3.3_core_stale_plus_gen_rate": "4 x clamp((0.15-rate)/(0.15-0.05),0,1)",
+      "3.4_late_actual_timing_and_usable": 1,
+      "3.5_unknown_missing_zero": 1
+    },
+    "D4_stress_return_30": {
+      "4.1_stress_ev": "10 x clamp(stress_EV/0.20,0,1)",
+      "4.2_stress_ev_block6_ci_low_gt_zero_with_reserve_sensitivity": 10,
+      "4.3_stress_profit_factor": "10 x clamp((PF-1.00)/(1.20-1.00),0,1)"
+    },
+    "D5_risk_stability_15": {
+      "5.1_mdd_within_master_declared_budget": 5,
+      "5.2_worst_block_6_loss_within_master_declared_budget": 4,
+      "5.3_hac_sharpe_lag5_descriptive": "3 if HAC Sharpe lag5 95% bootstrap CI lower > 0; 1.5 if point estimate > 0 but CI lower <= 0 or undefined; 0 otherwise",
+      "5.4_max_consecutive_losses_le_2": 2,
+      "5.5_state_concentration_le_60pct": 1
+    },
+    "go_rule": "per track: all confirmatory hard criteria pass AND score >= 85; overall GO only if BOTH 250ms and 1000ms tracks independently pass; otherwise NO-GO; both pass is only eligibility to apply for 1U x 5 live trial, which requires separate explicit master authorization"
+  },
+  "approval_gate": {
+    "master_approval_required": true,
+    "master_approval_status": "PENDING",
+    "master_approval_timestamp_ms": null,
+    "required_before_oos": [
+      "Master fills exact UTC epoch-ms approval timestamp as confirmatory OOS start boundary",
+      "Master declares shadow absolute MDD cap / strategy risk capital and worst 6-opportunity block loss budget in U",
+      "R2.1 pre-registration JSON is frozen with all fields locked; any change before OOS requires new hash and approval"
+    ]
+  },
+  "frozen_at_utc": null,
+  "freeze_policy": "This is a DRAFT pre-registration awaiting master approval. After master approval timestamp is set and the pre-registration is frozen, no parameter, metric, threshold, block definition, cost formula, observation rule or scoring anchor may change during the 100-opportunity confirmatory OOS; any change invalidates the confirmatory window and requires a new pre-registration."
+}

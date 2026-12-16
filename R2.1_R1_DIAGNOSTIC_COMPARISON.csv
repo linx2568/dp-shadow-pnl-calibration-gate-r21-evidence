@@ -1,0 +1,167 @@
+track_id,scope,metric_group,metric,r1_value,r2_value,r2_1_value,unit,comparable,note
+250ms,FULL_111,sample,independent_settled_opportunities,111,111,111,count,yes,Historical development snapshot; shared by both tracks; never counted as 222; not confirmatory OOS
+250ms,FULL_111,sample,track_records,111,111,111,count,yes,
+250ms,FULL_111,sample,filled_tracks,110,110,110,count,yes,
+250ms,FULL_111,sample,raw_equals_t0_reconciled_full,110,110,110,count,yes,R1 raw==calibrated full; R2/R2.1 raw==t0_reconciled; total full 213/213
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),planned_points,,330,330,points,no,Core offsets; filled tracks only
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),applicable_points_excluding_not_applicable,,330,330,points,no,
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),target_punctual_rate,,85.7576,85.757600,%,no,R2.1: abs(actual-target)<=50ms; independent of book state
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),timestamped_usable_rate,,97.2727,97.272700,%,no,Actual timestamp; LATE allowed if fields/quality pass
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),two_sided_book_usable_rate,,97.2727,97.272700,%,no,R2.1 hard core observation metric; R1 had no same-definition value
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),stale_rate,,2.4242,2.424200,%,no,
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),generation_mismatch_rate,,0.303,0.303000,%,no,
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),stale_plus_generation_mismatch_rate,8.4091,2.7273,2.727300,%,no,R1 denominator all 4 post points; R2/R2.1 denominator core 3 points
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),one_sided_book_rate,,0.0,0.000000,%,no,
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),unknown_missing_rate,,0.0,0.000000,%,no,Core hard gate must equal 0
+250ms,FULL_111,observation_core(T+250ms/+1s/+3s),late_rate,,14.2424,14.242400,%,no,LATE retained with actual_sample_ms; not punctual
+250ms,FULL_111,observation_extended(T+10s),planned_points,,110,110,points,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),applicable_points_excluding_not_applicable,,109,109,points,no,
+250ms,FULL_111,observation_extended(T+10s),not_applicable_count,,1,1,points,no,Only target_ms>=window_end_ms may be NOT_APPLICABLE
+250ms,FULL_111,observation_extended(T+10s),target_punctual_rate,,86.2385,86.238500,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),timestamped_usable_rate,,74.3119,74.311900,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),two_sided_book_usable_rate,,72.4771,72.477100,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),stale_rate,,6.422,6.422000,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),generation_mismatch_rate,,19.2661,19.266100,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),stale_plus_generation_mismatch_rate,,25.6881,25.688100,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),one_sided_book_rate,,1.8349,1.834900,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),unknown_missing_rate,,0.0,0.000000,%,no,Extended diagnostics only; not equal-weight with core
+250ms,FULL_111,observation_extended(T+10s),late_rate,,13.7615,13.761500,%,no,Extended diagnostics only; not equal-weight with core
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev,0.21625,0.239618,0.239618,U/opportunity,partial,Historical dev holdout 30 only; NOT confirmatory OOS
+250ms,DEV_HOLDOUT_30,return_stress,stress_profit_factor,7.487506,8.188539,8.188539,ratio,partial,
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_low_block6,0.102002,0.122721,0.122721,U,partial,"10,000 block bootstrap, seed 20261216"
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_high_block6,0.305355,0.330159,0.330159,U,partial,
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_upper_reserve_sensitivity,,,0.177180,U/opportunity,no,R2.1: row-level reserve_ci_high replaces reserve point estimate
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_upper_reserve_ci_low_block6,,,0.064017,U,no,"R2.1 hard gate uses min(base CI low, upper-reserve CI low)>0"
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_upper_reserve_ci_high_block6,,,0.265753,U,no,
+250ms,DEV_HOLDOUT_30,return_stress,stress_profit_factor_upper_reserve,,,6.315395,ratio,no,
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_low_block3,,0.121608,0.121608,U,no,Sensitivity
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_high_block3,,0.331523,0.331523,U,no,
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_low_block12,,0.135045,0.135045,U,no,Sensitivity
+250ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_high_block12,,0.31885,0.318850,U,no,
+250ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag2,,0.823786,0.823786,ratio,no,R2.1 descriptive metric; NO hard threshold
+250ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag5,,0.827352,0.827352,ratio,no,R2.1 descriptive metric; NO hard threshold
+250ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag11,,0.946299,0.946299,ratio,no,R2.1 descriptive metric; NO hard threshold
+250ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag5_ci_low,,,0.323149,ratio,no,"R2.1 95% circular moving-block bootstrap CI (block=6, 10000, seed=20261216)"
+250ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag5_ci_high,,,3.032460,ratio,no,
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B3,,0.517372,0.517372,U,no,"R2.1 name; B=6 must NOT be called CVaR95; n_full_blocks=10, remainder=0; R2 column legacy CVaR95 label"
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B3_ci_low,,,0.000000,U,no,"Bootstrap CI block_len=B, 10000 resamples"
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B3_ci_high,,,0.818928,U,no,
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B6,,0.0,0.000000,U,no,"R2.1 name; B=6 must NOT be called CVaR95; n_full_blocks=5, remainder=0; R2 column legacy CVaR95 label"
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B6_ci_low,,,0.000000,U,no,"Bootstrap CI block_len=B, 10000 resamples"
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B6_ci_high,,,0.199126,U,no,
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B12,,0.0,0.000000,U,no,"R2.1 name; B=6 must NOT be called CVaR95; n_full_blocks=2, remainder=6; R2 column legacy CVaR95 label"
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B12_ci_low,,,0.000000,U,no,"Bootstrap CI block_len=B, 10000 resamples"
+250ms,DEV_HOLDOUT_30,risk,worst_block_loss_B12_ci_high,,,0.000000,U,no,
+250ms,DEV_HOLDOUT_30,risk,max_drawdown_absolute_u,1.0,1.0,1.000000,U,yes,Absolute U only; never divide by 5U
+250ms,DEV_HOLDOUT_30,risk,max_consecutive_losses,1,1,1,count,yes,
+250ms,DEV_HOLDOUT_30,concentration,top_block_profit_share,,0.2485133184320182,0.248513,share,no,R2.1: hard 60% gate CANCELLED; report only
+250ms,DEV_HOLDOUT_30,concentration,block_profit_hhi,,,0.205805,index,no,R2.1 new; positive contribution shares across block-6 blocks incl tail
+250ms,DEV_HOLDOUT_30,concentration,effective_blocks_1_over_hhi,,,4.858973,count,no,R2.1 new
+250ms,DEV_HOLDOUT_30,concentration,top_state_profit_share,0.6322495100504761,0.6272563396229779,0.627256,share,partial,Pre-registered risk review limit 0.60
+250ms,DEV_HOLDOUT_30,probability,brier_score,0.031003162188888985,0.031003162188888985,0.031003,score,yes,
+250ms,DEV_HOLDOUT_30,probability,brier_skill_score,0.061320963907242176,0.061320963907242176,0.061321,score,yes,R2.1 primary probability quality hard gate: BSS>0
+250ms,DEV_HOLDOUT_30,probability,ece_10bin_legacy,0.05849351586901913,0.05849351586901913,0.058494,score,partial,Legacy fixed 10-bin; R2.1 cancels fixed ECE<=0.05 veto
+250ms,DEV_HOLDOUT_30,probability,ece_adaptive_equal_frequency,,,0.037469,score,no,"R2.1 adaptive equal-frequency K=6 (n=30 diagnostic rule); CI95=[0.025597,0.10481]"
+250ms,DEV_HOLDOUT_30,probability,ece_adaptive_equal_frequency_ci_low,,,0.025597,score,no,Bootstrap CI descriptive; no fixed 0.05 veto
+250ms,DEV_HOLDOUT_30,probability,ece_adaptive_equal_frequency_ci_high,,,0.104810,score,no,
+250ms,DEV_CAUSAL_WF_81,return_stress,stress_ev,,0.222567,0.222567,U/opportunity,no,Historical causal WF 81 development diagnostic only
+250ms,DEV_CAUSAL_WF_81,return_stress,stress_profit_factor,,4.605586,4.605586,ratio,no,
+250ms,DEV_CAUSAL_WF_81,return_stress,stress_ev_ci_low_block6,,0.16131,0.16131,U,no,Same R2 model/series; R2.1 diagnostic recomputation identical
+250ms,DEV_CAUSAL_WF_81,return_stress,stress_ev_ci_high_block6,,0.280153,0.280153,U,no,
+250ms,DEV_CAUSAL_WF_81,risk,hac_sharpe_lag5,,0.812841,0.812841,ratio,no,Descriptive only; no hard threshold
+250ms,DEV_CAUSAL_WF_81,risk,hac_sharpe_lag5_ci_low,,,0.464940,ratio,no,
+250ms,DEV_CAUSAL_WF_81,risk,hac_sharpe_lag5_ci_high,,,1.334108,ratio,no,
+250ms,DEV_CAUSAL_WF_81,risk,worst_block_loss_B3,,,0.516566,U,no,"Historical causal WF diagnostic; n_full_blocks=27, remainder=0"
+250ms,DEV_CAUSAL_WF_81,risk,worst_block_loss_B6,,,0.000000,U,no,"Historical causal WF diagnostic; n_full_blocks=13, remainder=3"
+250ms,DEV_CAUSAL_WF_81,risk,worst_block_loss_B12,,,0.000000,U,no,"Historical causal WF diagnostic; n_full_blocks=6, remainder=9"
+250ms,DEV_CAUSAL_WF_81,risk,max_drawdown_absolute_u,,,1.000000,U,no,
+250ms,DEV_CAUSAL_WF_81,concentration,block_profit_hhi,,,0.074707,index,no,
+250ms,DEV_CAUSAL_WF_81,concentration,effective_blocks_1_over_hhi,,,13.385589,count,no,
+250ms,DEV_CAUSAL_WF_81,concentration,top_block_profit_share,,,0.109189,share,no,
+250ms,DEV_CAUSAL_WF_81,concentration,top_state_profit_share,,,0.647055,share,no,
+250ms,DEV_DIAGNOSTIC,score,r1_full_score,77.288636,,,points/100,no,R1 permanently preserved; not overwritten
+250ms,DEV_DIAGNOSTIC,score,r2_development_diagnostic_score,,84.500000,,points/100,no,R2 diagnostic; not confirmatory; risk budgets undeclared
+250ms,DEV_DIAGNOSTIC,score,r2_1_development_diagnostic_score,,,86.000000,points/100,no,"R2.1 diagnostic only; D1 12 + D2 24 + D3 15 + D4 30 + D5 5 (MDD/worst-block budgets pending=0, HAC descriptive 3, state conc fail=0); OOS 0/100; NOT confirmatory; NOT GO"
+1000ms,FULL_111,sample,independent_settled_opportunities,111,111,111,count,yes,Historical development snapshot; shared by both tracks; never counted as 222; not confirmatory OOS
+1000ms,FULL_111,sample,track_records,111,111,111,count,yes,
+1000ms,FULL_111,sample,filled_tracks,103,103,103,count,yes,
+1000ms,FULL_111,sample,raw_equals_t0_reconciled_full,103,103,103,count,yes,R1 raw==calibrated full; R2/R2.1 raw==t0_reconciled; total full 213/213
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),planned_points,,309,309,points,no,Core offsets; filled tracks only
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),applicable_points_excluding_not_applicable,,309,309,points,no,
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),target_punctual_rate,,86.4078,86.407800,%,no,R2.1: abs(actual-target)<=50ms; independent of book state
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),timestamped_usable_rate,,96.7638,96.763800,%,no,Actual timestamp; LATE allowed if fields/quality pass
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),two_sided_book_usable_rate,,96.7638,96.763800,%,no,R2.1 hard core observation metric; R1 had no same-definition value
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),stale_rate,,2.9126,2.912600,%,no,
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),generation_mismatch_rate,,0.3236,0.323600,%,no,
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),stale_plus_generation_mismatch_rate,8.9806,3.2362,3.236200,%,no,R1 denominator all 4 post points; R2/R2.1 denominator core 3 points
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),one_sided_book_rate,,0.0,0.000000,%,no,
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),unknown_missing_rate,,0.0,0.000000,%,no,Core hard gate must equal 0
+1000ms,FULL_111,observation_core(T+250ms/+1s/+3s),late_rate,,13.5922,13.592200,%,no,LATE retained with actual_sample_ms; not punctual
+1000ms,FULL_111,observation_extended(T+10s),planned_points,,103,103,points,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),applicable_points_excluding_not_applicable,,103,103,points,no,
+1000ms,FULL_111,observation_extended(T+10s),not_applicable_count,,0,0,points,no,Only target_ms>=window_end_ms may be NOT_APPLICABLE
+1000ms,FULL_111,observation_extended(T+10s),target_punctual_rate,,85.4369,85.436900,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),timestamped_usable_rate,,73.7864,73.786400,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),two_sided_book_usable_rate,,72.8155,72.815500,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),stale_rate,,3.8835,3.883500,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),generation_mismatch_rate,,22.3301,22.330100,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),stale_plus_generation_mismatch_rate,,26.2136,26.213600,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),one_sided_book_rate,,0.9709,0.970900,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),unknown_missing_rate,,0.0,0.000000,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,FULL_111,observation_extended(T+10s),late_rate,,14.5631,14.563100,%,no,Extended diagnostics only; not equal-weight with core
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev,0.179593,0.222056,0.222056,U/opportunity,partial,Historical dev holdout 30 only; NOT confirmatory OOS
+1000ms,DEV_HOLDOUT_30,return_stress,stress_profit_factor,6.387777,7.661683,7.661683,ratio,partial,
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_low_block6,0.060307,0.097828,0.097828,U,partial,"10,000 block bootstrap, seed 20261216"
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_high_block6,0.274314,0.31987,0.319870,U,partial,
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_upper_reserve_sensitivity,,,0.170726,U/opportunity,no,R2.1: row-level reserve_ci_high replaces reserve point estimate
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_upper_reserve_ci_low_block6,,,0.048074,U,no,"R2.1 hard gate uses min(base CI low, upper-reserve CI low)>0"
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_upper_reserve_ci_high_block6,,,0.268704,U,no,
+1000ms,DEV_HOLDOUT_30,return_stress,stress_profit_factor_upper_reserve,,,6.121786,ratio,no,
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_low_block3,,0.10159,0.101590,U,no,Sensitivity
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_high_block3,,0.320845,0.320845,U,no,
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_low_block12,,0.10744,0.107440,U,no,Sensitivity
+1000ms,DEV_HOLDOUT_30,return_stress,stress_ev_ci_high_block12,,0.313962,0.313962,U,no,
+1000ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag2,,0.737261,0.737261,ratio,no,R2.1 descriptive metric; NO hard threshold
+1000ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag5,,0.721997,0.721997,ratio,no,R2.1 descriptive metric; NO hard threshold
+1000ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag11,,0.794285,0.794285,ratio,no,R2.1 descriptive metric; NO hard threshold
+1000ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag5_ci_low,,,0.261060,ratio,no,"R2.1 95% circular moving-block bootstrap CI (block=6, 10000, seed=20261216)"
+1000ms,DEV_HOLDOUT_30,risk,hac_sharpe_lag5_ci_high,,,2.454934,ratio,no,
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B3,,0.468761,0.468761,U,no,"R2.1 name; B=6 must NOT be called CVaR95; n_full_blocks=10, remainder=0; R2 column legacy CVaR95 label"
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B3_ci_low,,,0.000000,U,no,"Bootstrap CI block_len=B, 10000 resamples"
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B3_ci_high,,,0.890137,U,no,
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B6,,0.0,0.000000,U,no,"R2.1 name; B=6 must NOT be called CVaR95; n_full_blocks=5, remainder=0; R2 column legacy CVaR95 label"
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B6_ci_low,,,0.000000,U,no,"Bootstrap CI block_len=B, 10000 resamples"
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B6_ci_high,,,0.479472,U,no,
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B12,,0.0,0.000000,U,no,"R2.1 name; B=6 must NOT be called CVaR95; n_full_blocks=2, remainder=6; R2 column legacy CVaR95 label"
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B12_ci_low,,,0.000000,U,no,"Bootstrap CI block_len=B, 10000 resamples"
+1000ms,DEV_HOLDOUT_30,risk,worst_block_loss_B12_ci_high,,,0.000000,U,no,
+1000ms,DEV_HOLDOUT_30,risk,max_drawdown_absolute_u,1.0,1.0,1.000000,U,yes,Absolute U only; never divide by 5U
+1000ms,DEV_HOLDOUT_30,risk,max_consecutive_losses,1,1,1,count,yes,
+1000ms,DEV_HOLDOUT_30,concentration,top_block_profit_share,,0.2807907870894685,0.280791,share,no,R2.1: hard 60% gate CANCELLED; report only
+1000ms,DEV_HOLDOUT_30,concentration,block_profit_hhi,,,0.221759,index,no,R2.1 new; positive contribution shares across block-6 blocks incl tail
+1000ms,DEV_HOLDOUT_30,concentration,effective_blocks_1_over_hhi,,,4.509401,count,no,R2.1 new
+1000ms,DEV_HOLDOUT_30,concentration,top_state_profit_share,0.6578274413774933,0.6346120036550716,0.634612,share,partial,Pre-registered risk review limit 0.60
+1000ms,DEV_HOLDOUT_30,probability,brier_score,0.031003162188888985,0.031003162188888985,0.031003,score,yes,
+1000ms,DEV_HOLDOUT_30,probability,brier_skill_score,0.061320963907242176,0.061320963907242176,0.061321,score,yes,R2.1 primary probability quality hard gate: BSS>0
+1000ms,DEV_HOLDOUT_30,probability,ece_10bin_legacy,0.05849351586901913,0.05849351586901913,0.058494,score,partial,Legacy fixed 10-bin; R2.1 cancels fixed ECE<=0.05 veto
+1000ms,DEV_HOLDOUT_30,probability,ece_adaptive_equal_frequency,,,0.037469,score,no,"R2.1 adaptive equal-frequency K=6 (n=30 diagnostic rule); CI95=[0.025597,0.10481]"
+1000ms,DEV_HOLDOUT_30,probability,ece_adaptive_equal_frequency_ci_low,,,0.025597,score,no,Bootstrap CI descriptive; no fixed 0.05 veto
+1000ms,DEV_HOLDOUT_30,probability,ece_adaptive_equal_frequency_ci_high,,,0.104810,score,no,
+1000ms,DEV_CAUSAL_WF_81,return_stress,stress_ev,,0.221085,0.221085,U/opportunity,no,Historical causal WF 81 development diagnostic only
+1000ms,DEV_CAUSAL_WF_81,return_stress,stress_profit_factor,,4.581576,4.581576,ratio,no,
+1000ms,DEV_CAUSAL_WF_81,return_stress,stress_ev_ci_low_block6,,0.156442,0.156442,U,no,Same R2 model/series; R2.1 diagnostic recomputation identical
+1000ms,DEV_CAUSAL_WF_81,return_stress,stress_ev_ci_high_block6,,0.280674,0.280674,U,no,
+1000ms,DEV_CAUSAL_WF_81,risk,hac_sharpe_lag5,,0.773924,0.773924,ratio,no,Descriptive only; no hard threshold
+1000ms,DEV_CAUSAL_WF_81,risk,hac_sharpe_lag5_ci_low,,,0.434912,ratio,no,
+1000ms,DEV_CAUSAL_WF_81,risk,hac_sharpe_lag5_ci_high,,,1.280137,ratio,no,
+1000ms,DEV_CAUSAL_WF_81,risk,worst_block_loss_B3,,,0.515730,U,no,"Historical causal WF diagnostic; n_full_blocks=27, remainder=0"
+1000ms,DEV_CAUSAL_WF_81,risk,worst_block_loss_B6,,,0.106015,U,no,"Historical causal WF diagnostic; n_full_blocks=13, remainder=3"
+1000ms,DEV_CAUSAL_WF_81,risk,worst_block_loss_B12,,,0.000000,U,no,"Historical causal WF diagnostic; n_full_blocks=6, remainder=9"
+1000ms,DEV_CAUSAL_WF_81,risk,max_drawdown_absolute_u,,,1.000000,U,no,
+1000ms,DEV_CAUSAL_WF_81,concentration,block_profit_hhi,,,0.075904,index,no,
+1000ms,DEV_CAUSAL_WF_81,concentration,effective_blocks_1_over_hhi,,,13.174546,count,no,
+1000ms,DEV_CAUSAL_WF_81,concentration,top_block_profit_share,,,0.102102,share,no,
+1000ms,DEV_CAUSAL_WF_81,concentration,top_state_profit_share,,,0.650287,share,no,
+1000ms,DEV_DIAGNOSTIC,score,r1_full_score,77.191748,,,points/100,no,R1 permanently preserved; not overwritten
+1000ms,DEV_DIAGNOSTIC,score,r2_development_diagnostic_score,,84.500000,,points/100,no,R2 diagnostic; not confirmatory; risk budgets undeclared
+1000ms,DEV_DIAGNOSTIC,score,r2_1_development_diagnostic_score,,,86.000000,points/100,no,"R2.1 diagnostic only; D1 12 + D2 24 + D3 15 + D4 30 + D5 5 (MDD/worst-block budgets pending=0, HAC descriptive 3, state conc fail=0); OOS 0/100; NOT confirmatory; NOT GO"
