@@ -1,0 +1,111 @@
+{
+  "gate": "DP-SHADOW-PNL-CALIBRATION-GATE-R2.1",
+  "phase": "CONFIRMATORY_OOS_ACCUMULATING",
+  "sync_id": "001",
+  "sync_completed_at_utc": "2026-12-16T11:37:24Z",
+  "pre_registration": {
+    "file": "R2.1_PRE_REGISTRATION.json",
+    "sha256": "9919fdd91134634cfba4487156c730cad087ea01e0cc2c5dd0edf9406fe97d23",
+    "draft_commit": "190e96b5051b130ee48613edb1b8c381f8e82486",
+    "frozen_commit": "6ac1f1b960e21f369cce4e6c19720f8829c42b98",
+    "freeze_record_commit": "1b2c140fdeaf2a209798eb742b8cd043f4f87080",
+    "master_approval_timestamp_ms": 1797418875000,
+    "master_approval_timestamp_utc": "2026-12-16T11:01:15Z",
+    "frozen_at_utc": "2026-12-16T11:33:16Z",
+    "frozen_at_timestamp_ms": 1797420796031
+  },
+  "effective_oos_start_timestamp_ms": 1797420796031,
+  "effective_oos_start_utc": "2026-12-16T11:33:16Z",
+  "effective_oos_start_rule": "max(master_approval_timestamp_ms, frozen_at_timestamp_ms); only window_start_ms > effective_oos_start_timestamp_ms is eligible; approval-to-freeze interval excluded",
+  "target_common_independent_opportunities": 100,
+  "counts": {
+    "valid_oos_common_independent_opportunities": 0,
+    "valid_250ms_records": 0,
+    "valid_1000ms_records": 0,
+    "filled_tracks_in_valid_oos": 0,
+    "no_match_tracks_in_valid_oos": 0,
+    "partial_tracks_in_valid_oos": 0,
+    "stale_tracks_in_valid_oos": 0
+  },
+  "excluded": {
+    "pre_start_rows_total": 114,
+    "pre_start_historical_locked_111": 111,
+    "pre_start_post_historical_snapshot_new_rows": 3,
+    "approval_to_freeze_rows_excluded": 0,
+    "pending_unsettled_post_start_live_window_not_counted": 1,
+    "pending_unsettled_post_start_live_window_slug": "btc-updown-5m-1797420900",
+    "pending_unsettled_post_start_live_window_start_ms": 1797420900000,
+    "pending_unsettled_post_start_live_window_start_utc": "2026-12-16T11:35:00Z",
+    "pending_warmup_identity_or_unlinked_rows_in_eligible_oos": 0,
+    "warmup_windows_global_status": 12,
+    "warmed_up_global_status": true,
+    "explanation": "114 settled trade rows in the production ledger all have window_start_ms <= effective_oos_start_timestamp_ms and are excluded from confirmatory OOS. The live status current window btc-updown-5m-1797420900 has window_start_ms > effective start but is still in progress and has no settled trade record; it is not counted. Global warmup_windows=12, warmed_up=true; no eligible OOS opportunity was excluded for warmup, identity error or unlinked data."
+  },
+  "identity": {
+    "binary_sha256": "91ac0ee31a84e82354ab1a10293742977c8f8ffe33a0f7ad87f6114465782dcc",
+    "strategy_version": "twap-fair-d37198606cb5",
+    "config_hash": "1417bdb18b60",
+    "manifest_sha256": "857ae3065125ccc041a86c01f103e2ef77434dd040a360cf0aa949661c48cac1",
+    "run_id": "20261214-225644-48cd59c652e4",
+    "git_commit": "af7eaa08c3b99247fe9927ec971bd3ed86daee04",
+    "identity_matches_target": true,
+    "identity_change_detected": false
+  },
+  "snapshot": {
+    "service": "dp-shadow.service",
+    "service_state_observed": "active/running",
+    "service_nrestarts_observed": 0,
+    "service_main_pid_observed": 2215542,
+    "read_only_capture_window_utc": "2026-12-16T11:35:48Z/2026-12-16T11:36:23Z",
+    "capture_note": "Read-only SSH/scp snapshot of existing production Shadow output; live files are non-atomic (shadow_status.json is continuously rewritten; shadow_state.json saved at 11:35:00Z). Core ledger files shadow_trades.jsonl and shadow_fill_observations.jsonl matched remote SHA256 at capture and preserve baseline prefixes.",
+    "line_counts": {
+      "shadow_trades_jsonl": 114,
+      "shadow_fill_observations_jsonl": 1085
+    },
+    "sha256": {
+      "manifest.json": "857ae3065125ccc041a86c01f103e2ef77434dd040a360cf0aa949661c48cac1",
+      "shadow_trades.jsonl": "e5b1386282d96eb9d2f4a04753d79b282e89c9a462a6350f6530421049a9b825",
+      "shadow_fill_observations.jsonl": "148b75cb70a6852fe2495ccda73c2c4ad47cf56daeb8d7f66507be76d3028c05",
+      "shadow_state.json": "e3972bcba5154055bfccdc4edd3852b4f46ecbd70e32bd7e7abed9aaf9f640a0",
+      "shadow_status.json_snapshot": "c2586f3fd9217feb11b5ef2058e926323cf7201025699943e16bdba455343457"
+    },
+    "prefix_integrity": {
+      "baseline_trades_lines": 111,
+      "baseline_trades_prefix_sha256_matches": true,
+      "baseline_observations_lines": 1065,
+      "baseline_observations_prefix_sha256_matches": true
+    },
+    "json_parse_ok": true,
+    "all_run_id_match": true,
+    "duplicate_trade_slugs": 0,
+    "duplicate_observation_keys": 0,
+    "orphan_observation_slugs": 0,
+    "data_anomaly_detected": false,
+    "observed_health": {
+      "ws_book_connected": true,
+      "ws_ref_connected": true,
+      "warmed_up": true,
+      "warmup_windows": 12,
+      "windows_observed": 442,
+      "tracks_signal_totals": {
+        "250ms": {"signals": 114, "filled": 112, "no_match": 2, "stale": 0, "pending": 0},
+        "1000ms": {"signals": 114, "filled": 105, "no_match": 8, "stale": 1, "pending": 0}
+      }
+    }
+  },
+  "stage_report_policy": {
+    "during_accumulation_report_only": [
+      "valid OOS opportunities X/100",
+      "250ms valid records",
+      "1000ms valid records",
+      "excluded counts and reasons",
+      "current binary/strategy/config identity",
+      "sidecar hashes and integrity",
+      "identity change or data anomaly flag"
+    ],
+    "no_formal_go_no_go_score_during_accumulation": true,
+    "no_exclusion_of_loss_samples": true,
+    "no_early_stop_or_selective_peeking": true
+  },
+  "next_sync_rule": "Next sync must read existing production Shadow output read-only, verify identity unchanged, exclude all window_start_ms <= 1797420796031, classify newly settled common opportunities with window_start_ms > 1797420796031, and report counts only until exactly 100 valid common independent opportunities."
+}
